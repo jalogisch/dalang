@@ -41,6 +41,7 @@ Read this file completely before you work here. It applies to every agent, sub-a
     - Explain abbreviations and technical terms the first time they appear.
     - Main point first, then the details.
     - Explicit dates (2026-11-18) and units. No "next Tuesday", no "a couple".
+12. **The admin page keeps its own style:** dark grid, cyan light, buttons with a border that glow on hover. Buttons with light from above and a gradient do not fit this style. I decided against them on 2026-12-12.
 
 ## Versions and releases
 
