@@ -56,7 +56,7 @@ Die Datei enthält alle deine Links. Leg sie nicht in ein Git-Repository.
 
 Das Einlesen ändert keine Kürzel, die es in dalang schon gibt. Darum kannst du zweimal einlesen, ohne Schaden. Der zweite Lauf meldet alle Links als „schon vorhanden“.
 
-Die Beispiel-Konfiguration für nginx nimmt Uploads bis 2 MB an. Ist deine Datei größer? Dann erhöhe `client_max_body_size` in nginx und `upload_max_filesize` in PHP. Oder teil die Datei in kleinere Dateien.
+Die Beispiel-Konfiguration für nginx nimmt Uploads bis 2 MB an. Ist deine Datei größer? Dann erhöhe drei Werte: `client_max_body_size` in nginx, dazu `upload_max_filesize` und `post_max_size` in PHP. `post_max_size` muss größer sein als deine Datei. Oder teil die Datei in kleinere Dateien.
 
 ## 3. ergebnis prüfen
 

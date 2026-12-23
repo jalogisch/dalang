@@ -56,7 +56,7 @@ The file contains all your links. Do not add it to a git repository.
 
 The import does not change codes that already exist in dalang. So you can run the import twice without damage. The second run reports all links as "already there".
 
-The example nginx configuration accepts uploads up to 2 MB. Is your file bigger? Then increase `client_max_body_size` in nginx and `upload_max_filesize` in PHP. Or split the file into smaller files.
+The example nginx configuration accepts uploads up to 2 MB. Is your file bigger? Then increase three values: `client_max_body_size` in nginx, and `upload_max_filesize` and `post_max_size` in PHP. `post_max_size` must be larger than your file. Or split the file into smaller files.
 
 ## 3. check the result
 

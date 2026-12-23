@@ -166,12 +166,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['flash'] = ['errors' => ['csv' => 'err_upload']];
             back('view=tools');
         }
+        if (fread($handle, 3) !== "\u{FEFF}") {   // skip a UTF-8 byte order mark
+            rewind($handle);
+        }
         // Columns by position: code, url, title, created. More columns are ignored.
         $insert = $db->prepare('INSERT OR IGNORE INTO links (code, url, title, created) VALUES (?, ?, ?, ?)');
         $new = $known = 0;
         $rejected = [];
         $db->beginTransaction();
-        for ($line = 1; ($row = fgetcsv($handle, null, ',', '"', '')) !== false; $line++) {
+        // A quoted field can contain line breaks: count them, so that $line is the line in the file.
+        for ($line = 1; ($row = fgetcsv($handle, null, ',', '"', '')) !== false; $line += 1 + substr_count(implode('', $row), "\n")) {
             $code = trim((string) ($row[0] ?? ''));
             $url = trim((string) ($row[1] ?? ''));
             if ($row === [null] || ($line === 1 && !valid_url($url))) {
@@ -181,7 +185,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $rejected[] = $line;
                 continue;
             }
-            $created = (string) ($row[3] ?? '');
+            $created = trim((string) ($row[3] ?? ''));
             if (preg_match('/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/D', $created) !== 1) {
                 $created = gmdate('Y-m-d H:i:s');
             }

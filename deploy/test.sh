@@ -273,6 +273,12 @@ has "import with two and three columns" 'Import done: 2 new, 0 already there, 0 
 req "$BASE/admin/?export"
 is "missing title is empty, missing date is today" "$(grep -c "^short-1,https://example.org/short,,\"$(date -u +%Y-%m-%d) " "$TMP/body")" 1
 is "line break in a title becomes a space" "$(grep -c '^multi-1,https://example.org/multi,"line one line two",' "$TMP/body")" 1
+# byte order mark without a header line, a space before the date, a bad line after a title with a line break
+printf '\357\273\277%s\n%s\n%s\n' 'bom-1,https://example.org/bom,"line one' 'line two", 2020-01-02 03:04:05' 'Bad,https://example.org/bad' > "$TMP/bom.csv"
+import "$TMP/bom.csv"
+has "import: byte order mark is skipped, rejected line is the line in the file" 'Import done: 1 new, 0 already there, 1 rejected. Rejected lines: 3'
+req "$BASE/admin/?export"
+is "import keeps a date with a space around it" "$(grep -c '^bom-1,https://example.org/bom,"line one line two","2020-01-02 03:04:05"$' "$TMP/body")" 1
 
 if [ -n "$LINKS_CSV" ]; then
   echo "--- your own CSV (only counts are printed)"
