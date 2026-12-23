@@ -1,5 +1,9 @@
 # changelog
 
+## Unreleased
+
+- docs: record decision against light and shadow buttons
+
 ## v0.2.1 - 2026-11-18
 
 - docs: add the plain language rule for documentation
