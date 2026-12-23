@@ -1,7 +1,9 @@
 # changelog
 
-## Unreleased
+## v0.2.2 - 2026-12-23
 
+- fix: keep dates, the first link and line numbers right in the CSV import
+- fix: answer health checks at /_health without starting PHP
 - CLAUDE.md gekürzt: nur Regeln, die bei jeder Arbeit gelten
 - chore: add AGENTS.md as a link to CLAUDE.md
 - docs: record decision against light and shadow buttons
