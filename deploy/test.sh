@@ -96,6 +96,9 @@ echo "--- redirect without a database"
 req "$BASE/abc"
 is "/abc without database -> 503, no Location" "$CODE $(head_of Location)" "503 "
 redirect / "$FALLBACK/"
+req "$BASE/_health"
+is "/_health -> 200 without a session" "$CODE $(cat "$TMP/body") $(head_of Set-Cookie)" "200 ok "
+if in_php test ! -e /data/links.sqlite; then ok "/_health creates no database"; else fail "/_health creates no database" "links.sqlite exists"; fi
 
 echo "--- language"
 lang() { req -H "Accept-Language: $1" "$BASE/admin/"; has "Accept-Language '$1' -> $2" "<html lang=\"$2\">"; }

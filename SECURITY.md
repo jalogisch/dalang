@@ -14,7 +14,7 @@ dalang is a small project. I maintain it in my free time. I read every report an
 
 ## how dalang protects itself
 
-- **Two entry points.** nginx delivers no files. The path `/admin/` runs the admin script. Every other path runs the redirect script. Nobody can download the configuration, the database or the code.
+- **Two entry points.** nginx delivers no files. The path `/admin/` runs the admin script. The path `/_health` gives a fixed answer from nginx and runs no script. Every other path runs the redirect script. Nobody can download the configuration, the database or the code.
 - **The public part only reads.** It looks up a code and answers with one of these HTTP status codes:
   - 301 (moved permanently) for a known code, or for an unknown path when a fallback address is set
   - 404 (not found) for an unknown path when no fallback address is set
