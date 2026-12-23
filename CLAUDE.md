@@ -2,8 +2,6 @@
 
 dalang is a small link shortener: PHP and SQLite, no framework, no Composer, no build step. This repository is public.
 
-Read this file completely before you work here. It applies to every agent, sub-agents included.
-
 ## Layout
 
 | Path | What it is |
@@ -30,9 +28,9 @@ Read this file completely before you work here. It applies to every agent, sub-a
 5. **Keep it small.** No framework, no dependency, no new option without a real need. Editing links, statistics, users and an API are left out on purpose.
 6. **Every admin text lives in `lang/en.php` and `lang/de.php`.** No text in the PHP code itself.
 7. **Accessibility is not optional:** labels for every field, error messages linked to their field, `lang` attribute.
-8. **The maintainer commits, tags and pushes.** Agents propose a file list and a message. The locks are in `.claude/settings.json` (no commit, no push, no ssh, no `rm -r`).
+8. **The maintainer commits, tags and pushes.** Agents propose a file list and a message.
 9. **"Done" needs proof.** Run the tests and show the output. Mark what is not tested as UNPROVEN.
-10. **One commit is one change.** One thing per commit, readable on its own, easy to revert. Propose several small commits instead of one big one. The subject follows Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `chore:` or `refactor:`, then a short English sentence in the imperative. A break gets `!` after the type or a `BREAKING CHANGE:` line in the body. The subjects become the changelog, so write them for a reader.
+10. **One commit is one change.** Propose several small commits instead of one big one. The subject follows Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `chore:` or `refactor:`, then a short English sentence in the imperative. A break gets `!` after the type or a `BREAKING CHANGE:` line in the body. The subjects become the changelog, so write them for a reader.
 11. **Documentation is in plain language.** English follows Plain Language (ISO 24495-1). German uses Einfache Sprache, not Leichte Sprache. Write for an international reader who may not be a native speaker:
     - Short sentences with one main idea each, under 20 words.
     - Common words. One term for one thing, used the same way everywhere. Button and view names exactly as in `lang/*.php`.
@@ -45,9 +43,9 @@ Read this file completely before you work here. It applies to every agent, sub-a
 
 ## Versions and releases
 
-Versions follow Semantic Versioning (semver.org). Tags are named `vMAJOR.MINOR.PATCH`. `fix` -> patch, `feat` -> minor, break -> major (before 1.0.0: break -> minor). The version lives in the git tag only. The code does not show it. If that ever changes, keep it in one place.
+Versions follow Semantic Versioning (semver.org). Tags are named `vMAJOR.MINOR.PATCH`. `fix` -> patch, `feat` -> minor, break -> major (before 1.0.0: break -> minor). The version lives in the git tag only.
 
-`CHANGELOG.md` is generated: `bin/changelog.sh` writes one line per commit subject, one section per `v*` tag, newest first, "Unreleased" on top. The GitHub Action runs it after every push to `main` and commits the file as `chore: update changelog [skip ci]` (the script leaves these commits out). The action uses only the automatic `GITHUB_TOKEN`, and its actions are pinned to a full commit SHA. Keep it that way.
+`CHANGELOG.md` is generated: `bin/changelog.sh` writes one line per commit subject, one section per `v*` tag, newest first, "Unreleased" on top. After every push to `main`, the GitHub Action runs it and commits the file, so pull before the next push. The action uses only the automatic `GITHUB_TOKEN`, and its actions are pinned to a full commit SHA. Keep it that way.
 
 Release steps, done by the maintainer:
 
@@ -65,4 +63,4 @@ sh deploy/test.sh    # curl: redirects, 404 without fallback, locks, login, CSRF
 sh deploy/e2e.sh     # browser: login, create with and without a code, prefill like the bookmarklet, follow the short link
 ```
 
-Both start nginx and php-fpm on `127.0.0.1:8082` (the same compose project, so run one after the other), run their checks, then stop and remove the containers and the test data. Both end with `ALL OK` or with exit code 1. `e2e.sh` adds a Playwright container (image and npm package pinned to the same version in `deploy/compose.yml`, the package is fetched on every run). Run both before every tag. A change to the admin form needs a look at `deploy/e2e.js`.
+Both use `127.0.0.1:8082`: run one after the other. Both end with `ALL OK` or with exit code 1, and remove their containers and test data. Run both before every tag. The Playwright image and npm package in `deploy/compose.yml` need the same version. A change to the admin form needs a look at `deploy/e2e.js`.
