@@ -1,5 +1,9 @@
 # changelog
 
+## Unreleased
+
+- docs: keep co-author lines out of commits
+
 ## v0.3.0 - 2026-12-23
 
 - docs: explain how to copy the database while dalang runs
