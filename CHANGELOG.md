@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- chore: add AGENTS.md as a link to CLAUDE.md
 - docs: record decision against light and shadow buttons
 
 ## v0.2.1 - 2026-11-18
