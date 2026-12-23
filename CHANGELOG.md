@@ -1,5 +1,10 @@
 # changelog
 
+## v0.3.0 - 2026-12-23
+
+- docs: explain how to copy the database while dalang runs
+- feat: reserve the short codes health, healthz, healthcheck and health-check
+
 ## v0.2.2 - 2026-12-23
 
 - fix: keep dates, the first link and line numbers right in the CSV import
