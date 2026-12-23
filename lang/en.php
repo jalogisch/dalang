@@ -9,7 +9,7 @@ return [
     'err_wait' => 'Too many attempts. Wait 5 seconds and try again.',
     'err_password' => 'Wrong password.',
     'err_url' => 'The target must be a complete address that starts with http:// or https://.',
-    'err_code' => 'The short code may only contain a-z, 0-9 and "-", at most 40 characters, and must not start with "admin".',
+    'err_code' => 'The short code may only contain a-z, 0-9 and "-", at most 40 characters, must not start with "admin", and must not be "health", "healthz", "healthcheck" or "health-check".',
     'err_taken' => 'This short code is already in use. The existing link was not changed.',
     'err_random' => 'I could not find a free short code. Try again or enter one yourself.',
     'err_upload' => 'The file did not arrive. Choose a CSV file and try again.',

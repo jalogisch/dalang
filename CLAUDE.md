@@ -24,7 +24,7 @@ dalang is a small link shortener: PHP and SQLite, no framework, no Composer, no 
 1. **Nothing private in this repository.** No real host names, no real links, no IP addresses, no secrets, no hints where secrets are stored. Examples use `example.org`.
 2. **No visitor data.** The public part stores nothing about visitors: no click counter, no log, no cookie.
 3. **Only a POST with a valid CSRF token changes data.** A GET never creates, deletes or imports anything. This also holds for the bookmarklet.
-4. **Validate at the border.** Targets are `http` or `https` only. Codes match `[a-z0-9-]{1,40}` and do not start with `admin`. SQL only with prepared statements. Output only through `htmlspecialchars`.
+4. **Validate at the border.** Targets are `http` or `https` only. Codes match `[a-z0-9-]{1,40}` do not start with `admin`, and are not `health`, `healthz`, `healthcheck` or `health-check`. SQL only with prepared statements. Output only through `htmlspecialchars`.
 5. **Keep it small.** No framework, no dependency, no new option without a real need. Editing links, statistics, users and an API are left out on purpose.
 6. **Every admin text lives in `lang/en.php` and `lang/de.php`.** No text in the PHP code itself.
 7. **Accessibility is not optional:** labels for every field, error messages linked to their field, `lang` attribute.

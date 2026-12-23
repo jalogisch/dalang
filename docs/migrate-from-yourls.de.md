@@ -10,7 +10,7 @@ YOURLS speichert seine Links in einer Tabelle: `yourls_url`. Deine Tabelle kann 
 
 | YOURLS | dalang | Hinweis |
 |---|---|---|
-| `keyword` | Kürzel | Nur `a-z`, `0-9` und `-`, höchstens 40 Zeichen. Es darf nicht mit `admin` beginnen. |
+| `keyword` | Kürzel | Nur `a-z`, `0-9` und `-`, höchstens 40 Zeichen. Es darf nicht mit `admin` beginnen. Es darf nicht `health`, `healthz`, `healthcheck` oder `health-check` heißen. |
 | `url` | Ziel | Nur `http://` und `https://`. |
 | `title` | Titel | dalang kürzt ihn nach 1000 Zeichen. |
 | `timestamp` | Angelegt | dalang übernimmt den Wert unverändert. |

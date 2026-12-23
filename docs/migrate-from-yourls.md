@@ -10,7 +10,7 @@ YOURLS stores its links in one table: `yourls_url`. Your table can have a differ
 
 | YOURLS | dalang | Note |
 |---|---|---|
-| `keyword` | code | Only `a-z`, `0-9` and `-`, at most 40 characters. It must not start with `admin`. |
+| `keyword` | code | Only `a-z`, `0-9` and `-`, at most 40 characters. It must not start with `admin`. It must not be `health`, `healthz`, `healthcheck` or `health-check`. |
 | `url` | target | Only `http://` and `https://`. |
 | `title` | title | dalang cuts it after 1000 characters. |
 | `timestamp` | created | dalang uses the value without changes. |

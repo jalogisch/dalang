@@ -21,7 +21,7 @@ Eine Datei hat vier Spalten, immer in dieser Reihenfolge:
 
 | # | Name | Inhalt |
 |---|---|---|
-| 1 | `code` | Das Kürzel: `a-z`, `0-9` und `-`, 1 bis 40 Zeichen. Es darf nicht mit `admin` beginnen. |
+| 1 | `code` | Das Kürzel: `a-z`, `0-9` und `-`, 1 bis 40 Zeichen. Es darf nicht mit `admin` beginnen. Es darf nicht `health`, `healthz`, `healthcheck` oder `health-check` heißen. |
 | 2 | `url` | Das Ziel: `http://` oder `https://` mit einem Hostnamen, höchstens 2000 Zeichen. |
 | 3 | `title` | Freier Text. Er darf leer sein. |
 | 4 | `created` | Datum und Uhrzeit in UTC (koordinierte Weltzeit), in der Form `YYYY-MM-DD HH:MM:SS`. |

@@ -49,10 +49,10 @@ function db(array $cfg, bool $create): PDO
     return $pdo;
 }
 
-/** Short codes: a-z, 0-9 and "-". Nothing that starts with "admin" (reserved for the admin path). */
+/** Short codes: a-z, 0-9 and "-". Reserved: everything that starts with "admin", and the usual names for health checks. */
 function valid_code(string $code): bool
 {
-    return preg_match('/^[a-z0-9-]{1,40}$/D', $code) === 1 && !str_starts_with($code, 'admin');
+    return preg_match('/^(?!admin|health(?:z|-?check)?$)[a-z0-9-]{1,40}$/D', $code) === 1;
 }
 
 /** Targets: http or https with a host, no whitespace, quotes or control characters. */

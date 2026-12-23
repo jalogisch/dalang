@@ -9,7 +9,7 @@ return [
     'err_wait' => 'Zu viele Versuche. Warte 5 Sekunden und versuch es noch einmal.',
     'err_password' => 'Falsches Passwort.',
     'err_url' => 'Das Ziel muss eine vollständige Adresse sein, die mit http:// oder https:// beginnt.',
-    'err_code' => 'Das Kürzel darf nur a-z, 0-9 und „-“ enthalten, höchstens 40 Zeichen, und nicht mit „admin“ beginnen.',
+    'err_code' => 'Das Kürzel darf nur a-z, 0-9 und „-“ enthalten, höchstens 40 Zeichen, nicht mit „admin“ beginnen und nicht „health“, „healthz“, „healthcheck“ oder „health-check“ heißen.',
     'err_taken' => 'Dieses Kürzel ist schon vergeben. Der vorhandene Link wurde nicht geändert.',
     'err_random' => 'Ich habe kein freies Kürzel gefunden. Versuch es noch einmal oder gib selbst eins ein.',
     'err_upload' => 'Die Datei ist nicht angekommen. Wähle eine CSV-Datei und versuch es noch einmal.',

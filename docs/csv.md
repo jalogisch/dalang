@@ -21,7 +21,7 @@ A file has four columns, always in this order:
 
 | # | Name | Content |
 |---|---|---|
-| 1 | `code` | The short code: `a-z`, `0-9` and `-`, 1 to 40 characters. It must not start with `admin`. |
+| 1 | `code` | The short code: `a-z`, `0-9` and `-`, 1 to 40 characters. It must not start with `admin`. It must not be `health`, `healthz`, `healthcheck` or `health-check`. |
 | 2 | `url` | The target: `http://` or `https://` with a host name, at most 2000 characters. |
 | 3 | `title` | Free text. It can be empty. |
 | 4 | `created` | Date and time in UTC (Coordinated Universal Time), in the form `YYYY-MM-DD HH:MM:SS`. |

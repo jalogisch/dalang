@@ -186,11 +186,14 @@ for u in 'javascript:alert(1)' 'ftp://example.org/x' 'https://' 'https://exa mpl
 done
 add 'https://example.org/long' aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ''
 has "code with 41 characters is rejected" 'id="code-err"'
-for c in Abc a.b a/b 'a b' adminx admin; do
+for c in Abc a.b a/b 'a b' adminx admin health healthz healthcheck health-check _health; do
   add 'https://example.org/code' "$c" ''
   has "code '$c' is rejected" 'id="code-err"'
 done
 is "nothing was created by rejected input" "$(links)" "$N"
+add 'https://example.org/healthy' healthy ''
+redirect /healthy 'https://example.org/healthy'
+N=$((N + 1))
 redirect /adminx "$FALLBACK/adminx"
 
 echo "--- CSRF and GET"
@@ -231,6 +234,7 @@ csv-1,https://example.org/one,"Title with, comma and ""quotes""",2020-01-02 03:0
 csv-2,http://example.org/two?x=1&y=2,,2021-05-06 07:08:09,0
 csv-3,https://example.org/three,Third,2022-01-01 00:00:00,1
 bad-1,javascript:alert(1),Bad target,2022-01-01 00:00:00,1
+healthz,https://example.org/reserved,Reserved code,2022-01-01 00:00:00,1
 Bad-2,https://example.org/bad,Bad code,2022-01-01 00:00:00,1
 test-1,https://example.org/overwrite,Must not overwrite,2022-01-01 00:00:00,1
 CSV
@@ -238,11 +242,11 @@ import() { req -F "csrf=$TOKEN" -F action=import -F "csv=@$1;type=text/csv" "$BA
 req "$BASE/admin/"; TOKEN=$(token)
 import "$TMP/in.csv"
 is "import goes back to the tools" "$POSTLOC" "/admin/?view=tools"
-has "import counts" 'Import done: 3 new, 1 already there, 2 rejected. Rejected lines: 5, 6'
+has "import counts" 'Import done: 3 new, 1 already there, 3 rejected. Rejected lines: 5, 6, 7'
 redirect /csv-2 'http://example.org/two?x=1&y=2'
 redirect /test-1 'https://example.org/target?a=1&b=2'
 import "$TMP/in.csv"
-has "second import adds nothing" 'Import done: 0 new, 4 already there, 2 rejected.'
+has "second import adds nothing" 'Import done: 0 new, 4 already there, 3 rejected.'
 req -F action=import -F "csv=@$TMP/in.csv;type=text/csv" "$BASE/admin/"
 is "import without token -> 403" "$CODE" 403
 req "$BASE/admin/?export"; cp "$TMP/body" "$TMP/export1.csv"
